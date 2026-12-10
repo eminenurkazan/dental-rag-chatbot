@@ -14,3 +14,4 @@ scripts/sonuclar/
 # Şirket içi belgeler: yalnızca yerelde
 docs/proje-tanimi.docx
 docs/proje-plani.html
+docs/*.pdf
