@@ -1,0 +1,15 @@
+# Gizli bilgiler: asla repoya girmez
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+.venv/
+
+# Yerel veri ve çıktılar
+data/raw/
+scripts/sonuclar/
+
+# Şirket içi belgeler: yalnızca yerelde
+docs/proje-tanimi.docx
