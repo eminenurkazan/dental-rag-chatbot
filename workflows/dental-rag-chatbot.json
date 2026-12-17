@@ -1,14 +1,15 @@
 {
-  "updatedAt": "2026-12-17T08:37:05.834Z",
+  "updatedAt": "2026-12-17T10:22:31.644Z",
   "createdAt": "2026-12-17T08:28:32.796Z",
   "id": "bygxoHyFg3TwRdF4",
   "name": "dental-rag-chatbot",
   "description": null,
-  "active": false,
+  "active": true,
   "isArchived": false,
   "nodes": [
     {
       "parameters": {
+        "public": true,
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
@@ -86,11 +87,11 @@
     "binaryMode": "separate"
   },
   "nodeGroups": [],
-  "versionCounter": 10,
+  "versionCounter": 11,
   "sourceWorkflowId": null,
   "tags": [],
   "versionMetadata": {
-    "name": null,
-    "description": null
+    "name": "dental-rag-chatbot-v1",
+    "description": ""
   }
 }
