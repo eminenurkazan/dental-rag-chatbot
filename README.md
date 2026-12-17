@@ -47,7 +47,7 @@ n8n (self-hosted, Docker) + PostgreSQL/pgvector + Gemini API.
 
 - API anahtarları yalnızca `.env` dosyasında tutulur; repoya girmez.
 - Gemini ücretsiz katmanı kullanıldığı için gerçek hasta verisi kullanılmaz.
-- Sohbet geçmişi Postgres'te tutulur; son mesajı 30 günden eski oturumlar her gece `sohbet-gecmisi-temizligi` akışıyla silinir (her saat başı kontrol).
+- Sohbet geçmişi Postgres'te tutulur; son mesajı 30 günden eski oturumlar `sohbet-gecmisi-temizligi` akışıyla her saat başı silinir.
 - Ayrıntılar H8'de.
 
 ## Haftalık notlar: neyi neden böyle yaptım
