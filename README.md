@@ -54,3 +54,7 @@ n8n (self-hosted, Docker) + PostgreSQL/pgvector + Gemini API.
 ### Hafta 1 (10 Aralık)
 
 <!-- Emine: 3 cümle. Ne karar verdim, neden? -->
+
+### Hafta 2 (17–18 Aralık)
+
+- Model sıcaklığını varsayılanda bıraktım; duman testinde yanıtlar tutarsız çıkarsa düşüreceğim.
