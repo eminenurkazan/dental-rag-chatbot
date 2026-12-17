@@ -71,4 +71,7 @@ Akışa **Postgres Chat Memory** eklendi (credential: Postgres (yerel), tablo `n
 | Oturum ayrımı (betik, oturum B): "Az önce kaç yaşındaki çocuğumdan bahsetmiştim?" | ✅ A oturumundaki bilgiyi bilmiyor. Ancak yanıt olarak sabit ret cümlesini verdi; "bu konuşmada böyle bir bilgi yok" demesi daha doğal olurdu (6. hafta) |
 | Veritabanı | ✅ Her oturum `session_id` ile ayrı satırlarda; mesajlar `jsonb` olarak tutuluyor |
 
-**Not (6. hafta, saklama süresi):** Tabloda tarih sütunu yok. Eski kayıtları silmek (ör. 30 günden eski) için bir `created_at` sütunu eklenmesi ya da başka bir yöntem gerekecek.
+**Saklama süresi (17 Ara, çözüldü):** Tabloda tarih sütunu yoktu. Eklenenler:
+- `created_at` sütunu (varsayılan `now()`; n8n bu sütunu bilmeden yazmaya devam ediyor, test edildi). Mevcut kurulum için `db/migrations/001_sohbet_gecmisi_tarih.sql`, yeni kurulumlar için `db/init.sql`.
+- `sohbet-gecmisi-temizligi` akışı: her gün 03:00'te, **son mesajı 30 günden eski olan oturumların** tüm geçmişini siler. Yarım oturum bırakmamak için silme mesaj değil oturum bazında yapılıyor. Sorgu sahte verilerle test edildi: 35–40 günlük oturum silindi, 2 gün önce mesaj almış oturum korundu.
+- 30 gün varsayılan bir değer; kesin süre 6. haftada KVKK notlarıyla birlikte kararlaştırılacak (sorgudaki `interval '30 days'`).
