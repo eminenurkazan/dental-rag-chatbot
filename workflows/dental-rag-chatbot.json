@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T11:36:24.721Z",
+  "updatedAt": "2026-12-17T12:11:54.118Z",
   "createdAt": "2026-12-17T08:28:32.796Z",
   "id": "bygxoHyFg3TwRdF4",
   "name": "dental-rag-chatbot",
@@ -56,6 +56,23 @@
           "name": "gemini (ücretsiz)"
         }
       }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "109109e3-2af7-482d-9b99-a6240d8091ae",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "AZcEFftXB9AK1VfU",
+          "name": "Postgres (yerel)"
+        }
+      }
     }
   ],
   "connections": {
@@ -80,6 +97,17 @@
           }
         ]
       ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -87,11 +115,11 @@
     "binaryMode": "separate"
   },
   "nodeGroups": [],
-  "versionCounter": 12,
+  "versionCounter": 13,
   "sourceWorkflowId": null,
   "tags": [],
   "versionMetadata": {
-    "name": "Version b5ed7330",
+    "name": "Version a74f983d",
     "description": ""
   }
 }

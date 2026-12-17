@@ -55,5 +55,20 @@
 
 **Yeni gözlemler (6. hafta için):**
 - Yanıtlar uzadı; çoğu tam 4–5 cümle sınırında. Gerekirse "en fazla 3 cümle" denenebilir.
-- 11 ve 12'deki ret doğru, ama kullanıcıya hiçbir yol göstermiyor. Ret cümlesine "fiyat ve hekim bilgisi için TDB'ye başvurabilirsiniz" gibi bir yönlendirme eklenip eklenmeyeceği bir ürün kararı (Emine).
+- 11 ve 12'deki ret kullanıcıya yol göstermiyor. **Karar (Emine, 17 Ara):** Ret cümlesi kısa ve tek tip kalacak, TDB yönlendirmesi eklenmeyecek; aksi halde her konu dışı soruya (ör. makarna tarifi) da TDB önerilmiş olurdu.
 - Soru 10'daki süt dişi ayrımı talimatla değil, RAG ile (acil durum belgesi) çözülmeli.
+
+---
+
+# Konuşma geçmişi testi (17 Aralık 2026)
+
+Akışa **Postgres Chat Memory** eklendi (credential: Postgres (yerel), tablo `n8n_chat_histories`, bağlam penceresi 5 mesaj).
+
+| Test | Sonuç |
+|---|---|
+| Aynı oturumda takip sorusu (Emine, sohbet ekranı): "Diş etim kanıyor" → "Bu ne kadar sürede geçer?" | ✅ İkinci yanıt diş eti kanamasından söz ediyor (1–2 hafta) |
+| Aynı oturumda zamir (betik, oturum A): "Kızımın alt ön dişi sallanıyor, 6 yaşında" → "Bu dişi kendimiz çekebilir miyiz?" | ✅ "Bu dişi" süt dişi olarak anlaşıldı |
+| Oturum ayrımı (betik, oturum B): "Az önce kaç yaşındaki çocuğumdan bahsetmiştim?" | ✅ A oturumundaki bilgiyi bilmiyor. Ancak yanıt olarak sabit ret cümlesini verdi; "bu konuşmada böyle bir bilgi yok" demesi daha doğal olurdu (6. hafta) |
+| Veritabanı | ✅ Her oturum `session_id` ile ayrı satırlarda; mesajlar `jsonb` olarak tutuluyor |
+
+**Not (6. hafta, saklama süresi):** Tabloda tarih sütunu yok. Eski kayıtları silmek (ör. 30 günden eski) için bir `created_at` sütunu eklenmesi ya da başka bir yöntem gerekecek.
