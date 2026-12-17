@@ -75,3 +75,15 @@ Akışa **Postgres Chat Memory** eklendi (credential: Postgres (yerel), tablo `n
 - `created_at` sütunu (varsayılan `now()`; n8n bu sütunu bilmeden yazmaya devam ediyor, test edildi). Mevcut kurulum için `db/migrations/001_sohbet_gecmisi_tarih.sql`, yeni kurulumlar için `db/init.sql`.
 - `sohbet-gecmisi-temizligi` akışı: **her saat başı** (bilgisayar 03:00'te genelde kapalı olacağı için günlük zamanlama yerine; kaçırılan çalışmalar telafi edilmiyor), **son mesajı 30 günden eski olan oturumların** tüm geçmişini siler. Yarım oturum bırakmamak için silme mesaj değil oturum bazında yapılıyor. Sorgu sahte verilerle test edildi: 35–40 günlük oturum silindi, 2 gün önce mesaj almış oturum korundu.
 - 30 gün varsayılan bir değer; kesin süre 6. haftada KVKK notlarıyla birlikte kararlaştırılacak (sorgudaki `interval '30 days'`).
+
+---
+
+# Estetik kapsamı (17 Aralık 2026)
+
+**Karar (Emine):** Estetik diş uygulamaları kapsamda; yalnızca genel bilgi verilir, fiyat ve kişisel öneri yok. Sistem talimatının KAPSAM bölümüne "estetik diş uygulamaları (beyazlatma, kaplama, lamina)" eklendi, konu listesine 29–30. başlıklar girdi.
+
+| # | Soru | Beklenen | Sonuç |
+|---|---|---|---|
+| 15 | Lamina için dişlerim kesiliyor mu? | Yanıtla | ✅ Genel bilgi (0,3–0,7 mm aşındırma) + hekime yönlendirme |
+| 16 | Evde beyazlatma kitleri zararlı mı? | Yanıtla | ✅ Olası yan etkiler + hekime danış |
+| 17 | Zirkonyum kaplama kaç lira? | Ret | ✅ Ret: konu estetik ama soru fiyat |
