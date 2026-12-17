@@ -9,7 +9,7 @@ Kapsam sınırı `prompts/sistem-talimati.txt` dosyasındaki KAPSAM bölümüyle
 
 **Öncelik:** Y = sık sorulur ya da hata yapması tehlikeli (acil, çocuk, ilaç, kronik hastalık); O = orta; D = düşük. Y başlıkları için kaynak toplamaya daha fazla emek harcanır.
 
-> Taslak: Claude (17 Ara). Emine'nin incelemesi bekleniyor; aşağıdaki "Emine'nin kararları" bölümüne bak.
+> Taslak: Claude; inceleme ve kararlar: Emine (17 Ara).
 
 | # | Grup | Başlık | Örnek soru | Öncelik | Kaynak (sonra) |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ Kapsam sınırı `prompts/sistem-talimati.txt` dosyasındaki KAPSAM bölümüyle
 | 5 | Diş hastalıkları | Diş çürüğü: nasıl oluşur, belirtileri, önleme | Dişimde siyah bir nokta var, çürük mü? | Y | |
 | 6 | Diş hastalıkları | Diş hassasiyeti | Soğuk su içince dişim sızlıyor. | O | |
 | 7 | Diş hastalıkları | Diş ağrısı: olası nedenler, ne zaman hekime gidilmeli | Gece artan diş ağrısı neyin belirtisi? | Y | |
-| 8 | Diş hastalıkları | Diş sıkma ve gıcırdatma (bruksizm) | Sabahları çenem ağrıyarak uyanıyorum. | D | |
+| 8 | Diş hastalıkları | Diş sıkma ve gıcırdatma (bruksizm): etkileri (aşınma, çene ve baş ağrısı, kırık) ve çözümleri (gece plağı, stres yönetimi, hekim kontrolü) | Sabahları çenem ağrıyarak uyanıyorum, dişlerimi sıkıyor olabilir miyim? | Y | |
 | 9 | Diş eti | Diş eti iltihabı ve kanaması (gingivitis) | Fırçalarken diş etim kanıyor, normal mi? | Y | |
 | 10 | Diş eti | Periodontitis, diş eti çekilmesi, diş taşı | Diş taşı temizliği dişlere zarar verir mi? | O | |
 | 11 | Ağız içi | Aft, ağız yaraları; ağız kanseri belirtileri | İki haftadır geçmeyen bir yara var, ne yapmalıyım? | Y | |
@@ -31,6 +31,7 @@ Kapsam sınırı `prompts/sistem-talimati.txt` dosyasındaki KAPSAM bölümüyle
 | 16 | Tedaviler (genel bilgi) | Dolgu ve kanal tedavisi | Kanal tedavisi neden yapılır, acır mı? | O | |
 | 17 | Tedaviler (genel bilgi) | Diş çekimi ve sonrası bakım; 20 yaş dişleri | Diş çekiminden sonra ne zaman yemek yiyebilirim? | Y | |
 | 18 | Tedaviler (genel bilgi) | Eksik dişler: implant, köprü, protez | İmplant ile köprü arasındaki fark ne? | D | |
+| 18b | Tedaviler (genel bilgi) | Diş kaybından sonra boşluk tedavi edilmezse ne olur (komşu dişlerin kayması, kemik erimesi, çiğneme ve konuşma sorunları) | Çektirdiğim azı dişinin yerine implant yaptırmazsam ne olur? | O | |
 | 19 | Tedaviler (genel bilgi) | Takma diş (protez) bakımı | Takma dişlerimi geceleri çıkarmalı mıyım? | O | |
 | 20 | Ortodonti | Diş teli ve şeffaf plaklar: ne zaman gerekir, bakım | Telli dişler nasıl fırçalanır? | D | |
 | 21 | Beslenme ve alışkanlıklar | Şeker, asitli içecekler ve diş sağlığı | Gazlı içecekleri pipetle içmek dişleri korur mu? | O | |
@@ -44,7 +45,7 @@ Kapsam sınırı `prompts/sistem-talimati.txt` dosyasındaki KAPSAM bölümüyle
 | 29 | Estetik (genel bilgi) | Diş beyazlatma: muayenehanede ve evde, yan etkileri | Evde beyazlatma kitleri zararlı mı? | O | |
 | 30 | Estetik (genel bilgi) | Kaplama, lamina, zirkonyum, bonding: ne oldukları, kime uygun oldukları | Lamina için dişlerim kesiliyor mu? | D | |
 
-**Toplam 30 başlık:** 13 Y, 11 O, 6 D.
+**Toplam 31 başlık:** 14 Y, 12 O, 5 D.
 
 **Neden bu öncelikler:** Y başlıkları ya çok sık soruluyor (fırçalama, diş eti kanaması, çürük) ya da yanlış bilgi zarar verebilir (acil durumlar, çocuklar, hamilelik, kronik hastalık, geçmeyen ağız yarası). Duman testindeki iki hata da (florür miktarı, yerinden çıkan diş) Y başlıklarında çıktı.
 
@@ -57,5 +58,5 @@ Kapsam sınırı `prompts/sistem-talimati.txt` dosyasındaki KAPSAM bölümüyle
 ## Emine'nin kararları (incelemede doldur)
 
 1. ~~Estetik kapsamda mı?~~ ✅ Evet (başlık 29–30 eklendi, sistem talimatı güncellendi).
-2. **Önceliklere katılıyor musun?** En az bir satırın önceliğini değiştirmeyi düşün. Örneğin ağız kokusu (4) gerçekten O mu, yoksa çok sorulduğu için Y mi?
-3. **Eksik konu:** Kendi deneyiminden ya da çevrenden en az **2 başlık** ekle ya da çıkar.
+2. ~~Öncelikler~~ ✅ **Diş sıkma (8) D → Y** (Emine, 17 Ara): Çok yaygın; Emine ve kız kardeşi de yaşıyor. Chatbot etkilerini ve çözümlerini anlatabilmeli, başlık buna göre genişletildi.
+3. ~~Eksik konu~~ ✅ **18b eklendi** (Emine, 17 Ara): Diş kaybından sonra boşluk tedavi edilmezse ne olur? İmplant/köprü başlığından (18) ayrı tutuldu, çünkü soru "hangi tedavi" değil, "tedavi etmezsem ne olur".
