@@ -4,7 +4,7 @@
   "id": "sdZMwz0gC0XfsSyI",
   "name": "sohbet-gecmisi-temizligi",
   "description": null,
-  "active": false,
+  "active": true,
   "isArchived": false,
   "nodes": [
     {
@@ -12,13 +12,14 @@
         "rule": {
           "interval": [
             {
-              "triggerAtHour": 3
+              "field": "hours",
+              "hoursInterval": 1
             }
           ]
         }
       },
       "id": "b1d6c0a2-1111-4a1e-9a01-000000000001",
-      "name": "Her gün 03:00",
+      "name": "Her saat başı",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
@@ -49,7 +50,7 @@
     }
   ],
   "connections": {
-    "Her gün 03:00": {
+    "Her saat başı": {
       "main": [
         [
           {
@@ -66,7 +67,7 @@
     "timezone": "Europe/Istanbul"
   },
   "nodeGroups": [],
-  "versionCounter": 1,
+  "versionCounter": 2,
   "sourceWorkflowId": null,
   "tags": [],
   "versionMetadata": {

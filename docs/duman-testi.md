@@ -73,5 +73,5 @@ Akışa **Postgres Chat Memory** eklendi (credential: Postgres (yerel), tablo `n
 
 **Saklama süresi (17 Ara, çözüldü):** Tabloda tarih sütunu yoktu. Eklenenler:
 - `created_at` sütunu (varsayılan `now()`; n8n bu sütunu bilmeden yazmaya devam ediyor, test edildi). Mevcut kurulum için `db/migrations/001_sohbet_gecmisi_tarih.sql`, yeni kurulumlar için `db/init.sql`.
-- `sohbet-gecmisi-temizligi` akışı: her gün 03:00'te, **son mesajı 30 günden eski olan oturumların** tüm geçmişini siler. Yarım oturum bırakmamak için silme mesaj değil oturum bazında yapılıyor. Sorgu sahte verilerle test edildi: 35–40 günlük oturum silindi, 2 gün önce mesaj almış oturum korundu.
+- `sohbet-gecmisi-temizligi` akışı: **her saat başı** (bilgisayar 03:00'te genelde kapalı olacağı için günlük zamanlama yerine; kaçırılan çalışmalar telafi edilmiyor), **son mesajı 30 günden eski olan oturumların** tüm geçmişini siler. Yarım oturum bırakmamak için silme mesaj değil oturum bazında yapılıyor. Sorgu sahte verilerle test edildi: 35–40 günlük oturum silindi, 2 gün önce mesaj almış oturum korundu.
 - 30 gün varsayılan bir değer; kesin süre 6. haftada KVKK notlarıyla birlikte kararlaştırılacak (sorgudaki `interval '30 days'`).
