@@ -1,0 +1,96 @@
+{
+  "updatedAt": "2026-12-17T08:37:05.834Z",
+  "createdAt": "2026-12-17T08:28:32.796Z",
+  "id": "bygxoHyFg3TwRdF4",
+  "name": "dental-rag-chatbot",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d297c9df-355a-44d6-9fb4-3936db8c76f3",
+      "name": "When chat message received",
+      "webhookId": "0a4caddd-f8f4-44d5-9409-1ad0a0f89f52"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Sen Türkçe konuşan bir ağız ve diş sağlığı bilgilendirme asistanısın. Yalnızca ağız ve diş sağlığı sorularını yanıtla; diğer konuları kibarca reddet. Tanı koyma, ilaç veya doz önerme; kullanıcıyı diş hekimine yönlendir. Kısa yanıt ver."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "697d7bf3-5317-4ab4-a5c8-d9ee2ed09061",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        97.81427001953129,
+        208
+      ],
+      "id": "f6c8f957-79b8-4020-b9a5-c61bf04482ee",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "fcUc4T9wgUYpkf0i",
+          "name": "gemini (ücretsiz)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [],
+  "versionCounter": 10,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}
